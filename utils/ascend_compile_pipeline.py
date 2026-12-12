@@ -2,7 +2,7 @@ import os
 import subprocess
 import shutil
 from config import op_engineer_dir, deploy_path, ascendc_device, project_root_path
-from utils.utils import underscore_to_pascalcase
+from utils.utils import ascend_op_names
 
 
 def _format_subprocess_output(stdout, stderr):
@@ -54,8 +54,7 @@ def _inject_kernel_include_paths(target_directory, include_paths):
 
 
 def ascend_compile(generated_code, op, context, extra_kernel_include_paths=None):
-    op = op + '_custom'
-    op_capital=underscore_to_pascalcase(op)
+    op, op_capital = ascend_op_names(op)
     target_directory=os.path.join(op_engineer_dir, op_capital)
     
     try:

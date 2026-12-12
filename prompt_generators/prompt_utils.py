@@ -2,7 +2,7 @@ import os
 import textwrap
 from config import project_root_path
 from dataset import dataset
-from utils.utils import read_file, underscore_to_pascalcase
+from utils.utils import ascend_op_names, read_file
 
 
 def get_reference_path(op):
@@ -74,9 +74,8 @@ def generate_template(arc_src, example_arch_src, example_new_arch_src, language)
     return "\n\n".join(prompt_parts) + "\n"
 
 def ascendc_template(arc_src, example_arch_src, example_new_arch_src, op, example_op):
-    # add custom to name to prevent conflicts with existing operators
-    op = op + '_custom'
-    example_op = example_op + '_custom'
+    op, op_capital = ascend_op_names(op)
+    example_op, _ = ascend_op_names(example_op)
     prompt_parts = [textwrap.dedent(ASCENDC_PROBLEM_STATEMENT).strip()]
 
     if example_arch_src != "" and example_new_arch_src != "":
@@ -92,7 +91,7 @@ def ascendc_template(arc_src, example_arch_src, example_new_arch_src, op, exampl
         ]))
 
     prompt_parts.append("\n\n".join([
-        f"Now, you are given the following architecture with kernel name `{op}` (PascalCase: `{underscore_to_pascalcase(op)}`):",
+        f"Now, you are given the following architecture with kernel name `{op}` (PascalCase: `{op_capital}`):",
         _code_block(arc_src, "python"),
     ]))
     prompt_parts.append(textwrap.dedent(ASCENDC_PROBLEM_INSTRUCTION).strip())
