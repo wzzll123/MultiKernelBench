@@ -69,6 +69,13 @@ def extract_first_code(output_string: str, code_language_types: list[str]) -> st
 
         return code, f'```{code_block}```'
 
+def ascend_op_names(task):
+    """Return the AscendC kernel and operator names without changing the task key."""
+    prefix = "op_" if task[:1].isdigit() else ""
+    kernel = f"{prefix}{task}_custom"
+    return kernel, underscore_to_pascalcase(kernel)
+
+
 def underscore_to_pascalcase(underscore_str):
     """
     Convert underscore-separated string to PascalCase.
